@@ -5,11 +5,11 @@
   (function(){function h(e){var f=e.target;if(f&&f.id==='gate-form'&&!window.MembershipGate){e.preventDefault();e.stopImmediatePropagation();window.__gateEarlySubmit=true;}}window.addEventListener('submit',h,true);window.__gateBootstrapDisarm=function(){window.removeEventListener('submit',h,true);};})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{PROJECT_TITLE}} — Maestros da IA</title>
+  <title>Certificado IA — Maestros da IA</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://gate.maestrosdaia.com">
   <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%2322d3ee'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23f5b301'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d9b96b' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='13' font-weight='700' fill='%23d9b96b' text-anchor='middle'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <div class="bg-gradient"></div>
@@ -17,9 +17,12 @@
   <!-- MEMBERSHIP GATE -->
   <div id="gate-screen" class="screen active">
     <div class="gate-container">
+      <div class="gate-seal">
+        <div class="medallion"><span class="m-star">&#9733;</span></div>
+      </div>
       <div class="gate-header">
-        <h1 class="gradient-text">{{PROJECT_TITLE}}</h1>
-        <p class="subtitle">{{PROJECT_DESCRIPTION}}</p>
+        <h1 class="gradient-text">Certificado <span class="accent">IA</span></h1>
+        <p class="subtitle">Gere certificados de conclusão profissionais — em PNG, um a um ou em lote para toda a turma.</p>
         <p class="community-badge">Exclusivo para membros da Comunidade Maestros da IA</p>
       </div>
 
@@ -43,14 +46,17 @@
     </div>
   </div>
 
-  <!-- API KEY SETUP (shown after membership verification) -->
+  <!-- API KEY SETUP -->
   <div id="key-screen" class="screen">
     <div class="key-container">
-      <h2>Configure suas chaves de API</h2>
-      <p class="subtitle">Suas chaves ficam salvas apenas no seu navegador. Nunca são enviadas para nossos servidores.</p>
+      <h2>Configure sua chave de API</h2>
+      <p class="subtitle">Sua chave fica salva apenas no seu navegador. Nunca é enviada para nossos servidores.</p>
 
-      <div id="key-inputs" class="key-inputs">
-        <!-- Dynamically populated by api-key-manager.js based on {{AI_SERVICES}} -->
+      <div id="key-inputs" class="key-inputs"></div>
+
+      <div class="form-group" style="text-align:left;margin-top:6px;">
+        <label for="key-model-select">Modelo de IA</label>
+        <select id="key-model-select"></select>
       </div>
 
       <div class="key-actions">
@@ -61,10 +67,8 @@
       <details class="key-info">
         <summary>Como consigo uma chave de API?</summary>
         <div class="key-info-content">
+          <p><strong>OpenRouter (recomendado — 1 chave, todos os modelos):</strong> Acesse <code>openrouter.ai/keys</code> e crie uma chave.</p>
           <p><strong>OpenAI:</strong> Acesse <code>platform.openai.com/api-keys</code> e crie uma nova chave.</p>
-          <p><strong>Anthropic (Claude):</strong> Acesse <code>console.anthropic.com</code> e crie uma chave de API.</p>
-          <p><strong>Google (Gemini):</strong> Acesse <code>aistudio.google.com/apikey</code> e gere uma chave.</p>
-          <p><strong>OpenRouter:</strong> Acesse <code>openrouter.ai/keys</code> e crie uma chave.</p>
         </div>
       </details>
     </div>
@@ -74,7 +78,7 @@
   <div id="app-screen" class="screen">
     <header class="app-header">
       <div class="header-left">
-        <h1 class="app-title">{{PROJECT_TITLE}}</h1>
+        <h1 class="app-title"><span class="seal-dot">&#9733;</span>Certificado IA</h1>
       </div>
       <div class="header-right">
         <a href="about.html" class="btn-icon" title="Sobre esta ferramenta" aria-label="Sobre">
@@ -90,25 +94,154 @@
     </header>
 
     <main class="app-main">
-      <!-- ========================================
-           YOUR APPLICATION CONTENT GOES HERE
-           Replace this section with the actual tool UI.
-           ======================================== -->
-      <div class="placeholder-content">
-        <div class="card">
-          <h2>Bem-vindo, <span id="user-name">Maestro</span>!</h2>
-          <p>Esta ferramenta está pronta para uso. Comece explorando as funcionalidades abaixo.</p>
-        </div>
+      <div class="work-grid">
 
-        <div class="card">
-          <h3>Funcionalidade Principal</h3>
-          <p>Implemente a funcionalidade principal da ferramenta aqui.</p>
-          <div id="main-feature" class="feature-area">
-            <!-- Main feature UI -->
+        <!-- ========== EDITOR ========== -->
+        <section class="editor">
+          <p class="kicker">O certificado</p>
+          <h2>Dados do certificado</h2>
+          <p class="editor-sub">A IA escreve o texto oficial. Você preenche os dados e escolhe o estilo.</p>
+
+          <div class="mode-tabs" id="mode-tabs">
+            <div class="mode-tab active" data-mode="single" tabindex="0">Um aluno</div>
+            <div class="mode-tab" data-mode="batch" tabindex="0">Turma (lote)</div>
           </div>
-        </div>
+
+          <!-- SINGLE student -->
+          <div class="field only-single">
+            <label for="in-aluno">Nome do aluno / participante <span style="color:var(--accent)">*</span></label>
+            <input type="text" id="in-aluno" placeholder="Ex: Maria Fernanda de Souza" maxlength="80">
+          </div>
+
+          <!-- BATCH students -->
+          <div class="field only-batch" style="display:none;">
+            <label for="in-alunos">Lista de alunos — um nome por linha <span style="color:var(--accent)">*</span></label>
+            <textarea id="in-alunos" placeholder="Maria Fernanda de Souza&#10;João Pedro Alves&#10;Ana Carolina Lima&#10;..." style="min-height:120px;"></textarea>
+            <p class="hint">Um certificado por linha. A IA escreve o texto uma vez; cada aluno recebe o seu, e você baixa tudo em .zip.</p>
+          </div>
+
+          <div class="field">
+            <label for="in-curso">Nome do curso / treinamento <span style="color:var(--accent)">*</span></label>
+            <input type="text" id="in-curso" placeholder="Ex: Formação em Inteligência Artificial Aplicada" maxlength="110">
+          </div>
+
+          <div class="field">
+            <label for="in-tema">Sobre o que foi o curso (a IA usa para escrever o texto) <span style="color:var(--accent)">*</span></label>
+            <textarea id="in-tema" placeholder="Ex: Programa prático de 8 semanas cobrindo prompts avançados, automações com n8n, geração de imagem e agentes de IA para negócios."></textarea>
+            <p class="hint">Quanto mais contexto, melhor o texto e as competências que a IA gera.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in-emissor">Emissor (escola / empresa / você)</label>
+              <input type="text" id="in-emissor" placeholder="Ex: Academia Maestros" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="in-carga">Carga horária</label>
+              <input type="text" id="in-carga" placeholder="Ex: 40 horas" maxlength="30">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in-data">Data de conclusão</label>
+              <input type="date" id="in-data">
+            </div>
+            <div class="field">
+              <label for="in-cidade">Cidade (opcional)</label>
+              <input type="text" id="in-cidade" placeholder="São Paulo, SP" maxlength="40">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in-assina">Nome de quem assina</label>
+              <input type="text" id="in-assina" placeholder="Ex: Prof. Carlos Andrade" maxlength="50">
+            </div>
+            <div class="field">
+              <label for="in-cargo">Cargo de quem assina</label>
+              <input type="text" id="in-cargo" placeholder="Ex: Diretor do Programa" maxlength="50">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tom do texto</label>
+            <div class="chips" id="chips-tom" data-single="1">
+              <span class="chip active" data-val="Formal e institucional" tabindex="0">Formal</span>
+              <span class="chip" data-val="Elegante e prestigioso" tabindex="0">Prestígio</span>
+              <span class="chip" data-val="Caloroso e motivador" tabindex="0">Caloroso</span>
+              <span class="chip" data-val="Objetivo e direto" tabindex="0">Objetivo</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-logo">Logo do emissor (opcional)</label>
+            <input type="file" id="in-logo" accept="image/*">
+            <p class="hint">A logo fica só no seu navegador e aparece no topo do certificado.</p>
+          </div>
+
+          <div class="field">
+            <label>Cor de destaque (moldura, selo e detalhes)</label>
+            <div class="cor-row">
+              <input type="color" id="in-cor" value="#b08d3f">
+              <span class="cor-hex" id="cor-hex">#B08D3F</span>
+            </div>
+            <div class="cor-presets" id="cor-presets">
+              <i data-c="#b08d3f" style="background:#b08d3f" title="Ouro"></i>
+              <i data-c="#1c3a5e" style="background:#1c3a5e" title="Azul marinho"></i>
+              <i data-c="#0f5132" style="background:#0f5132" title="Verde"></i>
+              <i data-c="#7a1f2b" style="background:#7a1f2b" title="Vinho"></i>
+              <i data-c="#3d2c60" style="background:#3d2c60" title="Roxo"></i>
+              <i data-c="#1c1913" style="background:#1c1913" title="Preto"></i>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button id="btn-generate" class="btn-primary">Gerar certificado</button>
+            <button id="btn-regenerate" class="btn-secondary" title="Refazer o texto">Refazer texto</button>
+          </div>
+        </section>
+
+        <!-- ========== STAGE ========== -->
+        <section class="stage">
+          <div class="stage-head">
+            <p class="kicker">Pré-visualização</p>
+            <span id="run-stamp">Aguardando</span>
+          </div>
+          <div class="stage-frame">
+            <div id="preview-scale">
+              <div id="stage-body">
+                <div class="stage-empty">
+                  <h3>Seu certificado aparece aqui</h3>
+                  <p>Preencha os dados e clique em <strong>Gerar certificado</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- batch progress -->
+          <div class="batch-panel" id="batch-panel">
+            <div class="batch-bar"><i id="batch-fill"></i></div>
+            <p class="batch-status" id="batch-status"></p>
+          </div>
+
+          <div class="stage-actions" id="stage-actions">
+            <button id="btn-export" class="btn-primary">Baixar PNG</button>
+            <button id="btn-zip" class="btn-primary only-batch" style="display:none;">Baixar turma (.zip)</button>
+            <button id="btn-copy" class="btn-secondary">Copiar texto</button>
+            <button id="btn-save" class="btn-secondary">Salvar</button>
+          </div>
+        </section>
       </div>
-      <!-- ======================================== -->
+
+      <!-- ========== LIBRARY ========== -->
+      <section class="library">
+        <div class="library-head">
+          <h3>Seus certificados</h3>
+          <span id="lib-count"></span>
+        </div>
+        <div class="library-grid" id="library-grid"></div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -130,12 +263,18 @@
         <button id="modal-close" class="btn-icon">&times;</button>
       </div>
       <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group" style="text-align:left;margin-top:12px;">
+        <label for="model-select-modal">Modelo de IA</label>
+        <select id="model-select-modal"></select>
+      </div>
       <div class="modal-actions">
         <button id="modal-save" class="btn-primary">Salvar</button>
         <button id="modal-clear" class="btn-danger">Limpar todas as chaves</button>
       </div>
     </div>
   </div>
+
+  <div id="toast"></div>
 
   <script src="config.js"></script>
   <script src="kill-switch.js"></script>

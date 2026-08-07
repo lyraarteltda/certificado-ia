@@ -4,7 +4,7 @@
  * server-side and notifies the owner on WhatsApp. No Supabase in the browser.
  */
 const FeedbackWidget = (function() {
-  const TOOL_SLUG = '{{PROJECT_NAME}}';
+  const TOOL_SLUG = 'certificado-ia';
 
   function getMemberEmail() {
     var session = window.MembershipGate ? MembershipGate.getSession() : null;

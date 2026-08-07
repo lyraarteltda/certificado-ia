@@ -1,7 +1,7 @@
 {
-  "name": "{{PROJECT_NAME}}",
+  "name": "certificado-ia",
   "version": "1.0.0",
-  "description": "{{PROJECT_DESCRIPTION}}",
+  "description": "Gerador de certificados de conclusão profissionais (PNG) para a Comunidade Maestros da IA — individual ou em lote para toda a turma. BYOK.",
   "private": true,
   "scripts": {
     "dev": "npx serve .",

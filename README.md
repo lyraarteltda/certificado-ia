@@ -1,6 +1,6 @@
-# {{PROJECT_TITLE}}
+# Certificado IA
 
-{{PROJECT_DESCRIPTION}}
+Gerador de certificados de conclusão profissionais (PNG) para a Comunidade Maestros da IA — individual ou em lote para toda a turma. BYOK.
 
 ## Stack
 
