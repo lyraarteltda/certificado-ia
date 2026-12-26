@@ -34,7 +34,7 @@ const ApiKeyManager = (function() {
       models: [
         { id: 'anthropic/claude-sonnet-5', name: 'Claude Sonnet 5 — recomendado' },
         { id: 'anthropic/claude-opus-5', name: 'Claude Opus 5 — topo' },
-        { id: 'anthropic/claude-opus-5-fast', name: 'Claude Opus 5 Fast' }
+        { id: 'anthropic/claude-opus-5.6', name: 'Claude Opus 5.6' }
       ]
     },
     openai: {
@@ -48,7 +48,7 @@ const ApiKeyManager = (function() {
     google: {
       label: 'Google (Gemini)',
       models: [
-        { id: 'google/gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
+        { id: 'google/gemini-3.8-flash', name: 'Gemini 3.8 Flash' },
         { id: 'google/gemini-3.5-flash', name: 'Gemini 3.5 Flash' }
       ]
     },
@@ -72,7 +72,7 @@ const ApiKeyManager = (function() {
       label: 'Grátis (sem crédito na chave)',
       models: [
         { id: 'google/gemma-4-31b-it:free', name: 'Gemma 4 31B — grátis' },
-        { id: 'openai/gpt-oss-20b:free', name: 'GPT-OSS 20B — grátis' }
+        { id: 'nvidia/nemotron-3.5-super-vl:free', name: 'Nemotron 3.5 Super VL — grátis' }
       ]
     }
   };
@@ -80,8 +80,23 @@ const ApiKeyManager = (function() {
   const DEFAULT_MODEL = 'anthropic/claude-sonnet-5';
   const MODEL_STORAGE_KEY = STORAGE_PREFIX + 'model';
 
+  // COR-184: modelos que saíram do ar (ou têm data marcada para sair) → o sucessor. Quem tinha um deles salvo
+  // no navegador segue no sucessor, em vez de receber erro na hora de gerar.
+  const MODEL_SUCCESSOR = {
+    'anthropic/claude-opus-5-fast': 'anthropic/claude-opus-5.6',
+    'google/gemini-3.6-flash': 'google/gemini-3.8-flash',
+    'openai/gpt-oss-20b:free': 'nvidia/nemotron-3.5-super-vl:free'
+  };
+  // O que a tela mostra é o que o pedido usa: id que não está mais na lista volta para o padrão.
+  function liveModel(saved, lists, fallback) {
+    const id = MODEL_SUCCESSOR[saved] || saved;
+    const listed = Object.keys(lists).some(function(g) {
+      return lists[g].models.some(function(m) { return m.id === id; });
+    });
+    return listed ? id : fallback;
+  }
   function getModel() {
-    try { return localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_MODEL; }
+    try { return liveModel(localStorage.getItem(MODEL_STORAGE_KEY), AI_MODELS, DEFAULT_MODEL); }
     catch { return DEFAULT_MODEL; }
   }
   function setModel(modelId) {
